@@ -1,0 +1,56 @@
+:root {
+  /* --- Palette --- */
+  --bg: #14171a;
+  --panel: #1b2024;
+  --panel-raised: #20262b;
+  --border: #262c31;
+  --text-primary: #e7eaed;
+  --text-muted: #7c8792;
+  --text-faint: #4a5158;
+
+  --accent-cyan: #4fd1c5;
+  --accent-amber: #f0a63a;
+  --accent-red: #e5484d;
+
+  /* --- Type --- */
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--accent-cyan);
+  color: #0a0c0d;
+}
+
+/* visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,79 @@
+.stat-panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px 20px 14px;
+  overflow: hidden;
+  transition: border-color 200ms ease;
+}
+
+.stat-panel[data-level="elevated"] {
+  border-color: rgba(240, 166, 58, 0.4);
+}
+
+.stat-panel[data-level="critical"] {
+  border-color: rgba(229, 72, 77, 0.5);
+}
+
+/* faint scanline texture — the panel's "instrument glass" */
+.stat-panel__scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.stat-panel__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.stat-panel__readout {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.stat-panel__digits {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.stat-panel[data-level="elevated"] .stat-panel__digits {
+  color: var(--accent-amber);
+}
+
+.stat-panel[data-level="critical"] .stat-panel__digits {
+  color: var(--accent-red);
+}
+
+.stat-panel__unit {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stat-panel__footnote {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
